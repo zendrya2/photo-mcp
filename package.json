@@ -1,0 +1,32 @@
+{
+  "name": "photo-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server for managing photo libraries across phone, PC, and cloud sources: duplicate detection, best-of-burst picking, and natural-language organizing rules.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "photo-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run build",
+    "test": "node test/smoke.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "better-sqlite3": "^13.2.0",
+    "sharp": "^0.35.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

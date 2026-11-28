@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "dist",
+    "rootDir": "src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "declaration": false,
+    "sourceMap": true,
+    // TypeScript >=6 no longer auto-includes @types/*; the SDK's published
+    // .d.mts references Buffer, so this needs to be explicit.
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"]
+}
