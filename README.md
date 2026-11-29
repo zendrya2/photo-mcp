@@ -69,8 +69,22 @@ For Claude Desktop, add to its config (`claude_desktop_config.json`):
 }
 ```
 
-Any other MCP-compatible client (stdio transport) works the same way;
-there's nothing Claude-specific in the server itself.
+Any other MCP-compatible desktop client (stdio transport) works the
+same way; there's nothing Claude-specific in the server itself.
+
+**From an Android phone**, running a real local (on-device) AI: a
+desktop client spawns photo-mcp as a subprocess over stdio, which isn't
+something an ordinary phone app can do. For that, run it in HTTP mode
+instead:
+
+```bash
+npm run start:http
+```
+
+It listens on the LAN (default port 7319, a `/mcp` endpoint, bearer-token
+authenticated) instead of stdio. See **[ANDROID.md](ANDROID.md)** for
+the full walkthrough with Atomic Chat, a free open-source app that runs
+real models on-device and speaks MCP.
 
 ## Tools
 
@@ -122,17 +136,18 @@ touched.
 ```bash
 npm run dev         # tsx watch, for iterating on src/
 npm run typecheck    # tsc --noEmit
-npm test             # builds, then runs test/smoke.mjs: a real client
-                     # driving the built server over actual stdio against
-                     # generated synthetic images, not a unit test against
+npm test             # builds, then runs both smoke suites: test/smoke.mjs
+                     # (a real client over actual stdio) and
+                     # test/smoke-http.mjs (a real client over real HTTP,
+                     # including the bearer-token auth path), both against
+                     # generated synthetic images, not unit tests against
                      # internal functions
 ```
 
 ## Roadmap / explicitly not in v1
 
-- A reviewed, human-in-the-loop version of scheduled/automated scanning
-  (deliberately not fully autonomous end-to-end; see project notes on
-  why).
+- Scheduled/automatic scanning (e.g. rescan a source nightly on its
+  own). Every scan today is triggered by an explicit tool call.
 - Cross-silo duplicate finding (the same photo synced across phone +
   Google Photos + an old backup folder, matched despite different
   filenames/resolutions).

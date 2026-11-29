@@ -11,12 +11,14 @@
     "build": "tsc",
     "dev": "tsx watch src/index.ts",
     "start": "node dist/index.js",
+    "start:http": "PHOTO_MCP_HTTP=1 node dist/index.js",
     "typecheck": "tsc --noEmit",
     "pretest": "npm run build",
-    "test": "node test/smoke.mjs"
+    "test": "node test/smoke.mjs && node test/smoke-http.mjs"
   },
   "license": "MIT",
   "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.2",
     "@modelcontextprotocol/server": "^2.4.0",
     "better-sqlite3": "^13.2.0",
     "sharp": "^0.35.5",
